@@ -17,15 +17,16 @@ recognition. X11 and other desktop environments are not supported.
 
 - Select a window, panel, or region; copy it to the clipboard or save as PNG,
   JPEG, or WebP.
-- Crop, annotate, and redact in **Quick Edit**, or open the capture in an
-  external editor.
-- Copy text from a capture using offline OCR. Snaply does not upload
-  screenshots or collect telemetry.
+- Crop, zoom, annotate, redact, or extract text in **Quick Edit**, or open the
+  capture in an external editor.
+- Copy text from a capture using offline OCR, with optional language models
+  managed from Settings. Snaply does not upload screenshots or collect
+  telemetry.
 
 | Quick Edit | Settings |
 | --- | --- |
-| ![Quick Edit with crop, redaction, and annotation tools](assets/editor.png) | ![Settings for capture format, storage, and offline OCR](assets/settings-window.png) |
-| Crop, annotate, and redact without leaving Snaply. | Choose your output format, save folder, editor, and OCR languages. |
+| ![Quick Edit with crop presets, redaction, annotation, and OCR tools](assets/editor.png) | ![Snaply Settings with capture format, storage, editor, and offline OCR options](assets/settings-window.png) |
+| Crop, annotate, redact, or extract text without leaving Snaply. | Choose your output format, save folder, editor, OCR languages, and integration options. |
 
 ## Install
 
@@ -67,11 +68,13 @@ the same folder. Settings and added OCR models are kept.
 
 - **Capture:** press **Print** if the default shortcut is available, or choose
   **Take Screenshot** from the tray. Rebind shortcuts in **Settings → Shortcuts**.
-- **Text:** choose **Copy Text** after selecting a region. Starting with
-  v0.1.2, **Copy Text from Screen** is also in the tray menu.
-- **Settings:** open it from the tray or launch with `--settings`. v0.1.1
-  opens Settings on normal launch; v0.1.2 starts in the tray by default.
-  Enable **Open Settings on launch** if you prefer the window.
+- **Text:** right-click the tray icon and choose **Copy Text from Screen**, or
+  use the OCR region shortcut. Install or remove language models under
+  **Settings → General → OCR / Text Recognition → Manage Languages**.
+- **Settings:** Snaply starts in the tray by default. Open **Settings** from
+  the tray or launch with `--settings`; enable **Open Settings on launch**
+  under **Settings → Integration & Automation** if you prefer it to open
+  automatically.
 - **Start at login:** keep the AppImage in a fixed location, then enable
   **Launch Snaply at Login** under **Settings → Integration & Automation**.
 
@@ -81,14 +84,31 @@ Add the AppImage to **Gearlever** to integrate it with your desktop. The
 `.zsync` sidecar supports Gearlever and AppImageUpdate; you don't need it for
 a manual download.
 
-- **Gearlever:** quit Snaply and close remaining Quick Edit windows before
-  updating. Gearlever can report **Text file busy** if Snaply is still running.
-- **In Snaply:** go to **Settings → About & Updates → Download and install**.
-  Snaply verifies the AppImage's SHA-256 and keeps the previous file for
-  **Restore previous version**. If Gearlever still shows the old version,
-  select **Reload metadata** there.
+Snaply detects whether its AppImage is standalone or managed by Gear Lever
+and offers the matching action in **Settings → About & Updates** and in the
+Quick Edit update notice:
 
-Use one update method at a time. The portable tarball does not self-update.
+- **Standalone AppImage — Update & Restart:** downloads the release, verifies
+  the AppImage SHA-256, replaces it atomically and keeps the previous file for
+  **Restore previous version**.
+- **Gear Lever-managed AppImage — Update via Gear Lever:** closes Quick Edit
+  windows (prompting to save unsaved work) and asks Gear Lever to update that
+  specific Snaply file. Snaply verifies the new version and metadata before
+  reopening prepared editor sessions. If delegation is unavailable, **Open
+  Gear Lever** is offered instead; Snaply does not replace a managed file
+  itself.
+- **Other installations** show **View Release** so you can download the package
+  manually. The portable tarball does not self-update.
+- Update notices can be dismissed with **Later** in Quick Edit. Unapplied
+  Settings changes prompt **Apply**, **Discard**, or **Cancel** before an
+  update restarts Snaply.
+- You can still update manually in Gear Lever, but quit Snaply and close
+  remaining Quick Edit windows first: Gear Lever writes the file in place and
+  can report **Text file busy** while Snaply is running. If Gear Lever still
+  shows the old version after an in-app update, select **Reload metadata**
+  there.
+
+Use one update method at a time.
 
 ## License
 
